@@ -36,7 +36,8 @@ Build gate 4 as a three.js previz, not a cut of separately generated stills: one
 - **Time the picture from the voices.** Generate the takes, measure where speech starts and ends with speech to text, then place every line and story beat (cuts, UI changes, a click) relative to those spans in one timing file the scene reads. A new take then moves the whole film with it.
 - **Energy comes from the take, not the edit.** eleven_v3 with stability 0 and audio tags ([excited], [cheerfully], [warmly]) gives lively reads; check every take word for word with speech to text before using it.
 - **A music bed under dialogue.** An instrumental from a music API, faded in, ducked about 7 dB under each line and faded out under the end card.
-- **Render a screen pass and a matte.** The same previz rendered with only the screens and the product's face (in color, and as a white matte, everything else black so people still occlude) lets you composite the exact UI over the AI pass without tracking.
+- **Render a screen pass and a matte.** The same previz rendered with only the screens and the product's face (in color, and as a white matte, everything else black so people still occlude) lets you composite the exact UI over the AI pass without tracking. Video-to-video restyles (Runway Aleph) keep the geometry well enough that the passes line up with no tracking: `[ai]scale=1920:1080,format=gbrp[a];[screen]format=gbrp[s];[mask]format=gray,gblur=sigma=1.2,format=gbrp[m];[a][s][m]maskedmerge`. Merge in RGB: a gray matte converted to YUV has neutral chroma planes and tints the screens.
+- **Restyle with one look frame, then the clip.** In Runway's Edit Studio, upload the previz clip, make one photoreal preview frame from it with an image model (Nano Banana Pro), check that it kept framing and positions, then generate the video so the change carries through. Aleph 2.0 costs about 28 credits a second.
 
 ## Direction notes from reviews (they apply to any product film)
 
@@ -59,6 +60,7 @@ Build gate 4 as a three.js previz, not a cut of separately generated stills: one
 
 - An iframe inside a capture page only loads once it is attached to the document: attach the shot, then await its `load`.
 - Generated stills ignore "no logos" now and then (a fruit logo on a monitor back). Check every keyframe before the paid pass.
+- Runway generate buttons that do nothing (soft-disabled) usually mean Unlimited mode is busy or does not cover the model: hovering shows "Please wait, or switch to Credits Mode". Unlimited may cover only upscaling; restyles need Credits mode. Switch back after the job if other sessions share the account.
 - Hosted image outputs can sit on a CDN the sandbox does not allow; download them with that host allowed.
 
 ## Sources

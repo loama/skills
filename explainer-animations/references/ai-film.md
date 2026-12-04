@@ -1,0 +1,58 @@
+# Live-action AI films: previz first, one expensive render
+
+How to make a short, realistic product film (people in a real place, a product that must stay exact) while spending almost nothing until the film is already right. Use it with this skill's capture tool: the whole film exists as a free, frame-exact local render before any paid video generation.
+
+## The rule
+
+An idea that does not work as a rough previz will not be saved by a polished render. Video models also have a weak sense of time, so the human sets every beat's timing. Lock the film locally, then pay once.
+
+## Pipeline and gates
+
+| Gate | What gets approved | Cost |
+|---|---|---|
+| 1. Script | Words and beats, with one deliberate pattern break (tension, then release) | free |
+| 2. Voices | 2 or 3 takes per character, then the full read. Voice comes before any picture | a few TTS credits |
+| 3. Look | Anchor stills (product in place, each person, the set), then one keyframe per shot, each generated with the anchors as references | about $0.03 per image |
+| 4. Animatic | Keyframes cut to the locked voice track at final timing, with sound effects, exact screen content and the product's face composited. This is the film minus motion | free |
+| 5. Risk test | Only the 2 shots most likely to fail, on the cheapest video model, short and low resolution | about 50 credits |
+| 6. Final | Every shot once, each exactly the length the animatic gave it | the real spend |
+
+A three.js or Blender previz can replace the stills in gate 4 when camera moves matter: it then becomes the motion reference for the final pass.
+
+## Techniques that hold up
+
+- **Two inputs per shot.** Give the video model the previz or animatic clip as the motion and camera reference, plus one keyframe as the look. Basic shapes are enough for the motion pass.
+- **Say what must not change.** End the prompt with "no morphing, no transformation" and name the object that stays identical. Give start and end frames when the model allows it.
+- **Never let the model draw text or UI.** Generate a plain lit screen and pin the exact UI on it in post (a CSS `matrix3d` from the four corners works in the capture page). The same goes for a product's display or face: composite it from its real renders, timed to the voice.
+- **Lip sync for a pixel face is free.** Cycle the mouth frames every ~110 ms while the TTS character timings say a letter is being spoken, shut between words.
+- **Voice first, check it automatically.** Run the final clips through a speech-to-text pass (whisperx) against the script before review.
+- **Do not chain generations.** Using a generated clip as the reference for the next one compounds quality loss. Always go back to the keyframe or previz.
+- **A fixed hard-surface product can stay in 3D.** If it must be identical in every frame, render it with this skill's realistic look and restyle only the world around it.
+- **Benchmark one shot on two models** before committing a whole film to one of them; cost and time differ by 10x between models on the same scene.
+
+## Direction notes from reviews (they apply to any product film)
+
+- Few, slow camera moves. No sway, no zoom resets: a one-frame jump in scale reads as a glitch.
+- Pace: do not rush the opening, but natural-speed TTS often feels slow overall; 1.10 to 1.25x with short pauses works.
+- Interactions are performed on screen, not shown already done (the cursor moves, then selects).
+- UI changes are real animations (a message rising in over 300 ms), never a cross-fade between two screenshots.
+- An offer or confirmation is not outlined in orange or red: that reads as a warning.
+- The device must read as the platform it runs on in every crop. Screens have all four corners rounded.
+- End on what the viewer can do now (availability, where to get it).
+- Check every cut on a strip of frames a few frames apart before a full render.
+
+## Pitfalls seen
+
+- An iframe inside a capture page only loads once it is attached to the document: attach the shot, then await its `load`.
+- Generated stills ignore "no logos" now and then (a fruit logo on a monitor back). Check every keyframe before the paid pass.
+- Hosted image outputs can sit on a CDN the sandbox does not allow; download them with that host allowed.
+
+## Sources
+
+- Idea first, human-set timing, tension and release: https://x.com/kitlangton/status/2128243598760284608
+- Previz as motion reference plus a styled frame: https://x.com/reidhannaford/status/2070145120658137385 , https://x.com/zazzygfx/status/2124565584222322874 , https://x.com/rainisto/status/2126988525769785662
+- "No transformation" and anchor frames: https://x.com/rewind02/status/2093041909308756280
+- Voice first, low-res iteration, whisperx check: https://x.com/codyschneider/status/2123204689982296185 , https://x.com/businessbarista/status/2123074665853714925
+- Generation chaining degrades quality: https://x.com/rahulnanda86/status/2059641878719689115
+- Tracked screen inserts, scored lip sync: https://x.com/tracheopteryx/status/2110718047983939862
+- 3D or code when the object must stay identical: https://x.com/chetaslua/status/2128568813692305624

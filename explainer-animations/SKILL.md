@@ -49,6 +49,8 @@ Run captures outside the Bash sandbox: headless Chromium needs GPU and Mach acce
 
 For looks that procedural rendering cannot reach (photoreal footage, claymation, a creature in a real room), use these renders as motion and structure control for a video-to-video model. Restyle frame 0 with an image model first (cheap), then run one video pass. Models, prices and the recommended order are in `references/ai-restyle.md`. Other rendering stacks considered are in `references/options.md`.
 
+For a live-action film with people and an exact product (script, voices, keyframes, a free animatic, then one paid render), follow `references/ai-film.md`: its gates, the techniques that hold up, and direction notes from real reviews.
+
 ## Files
 
 - `capture.ts`: frame-exact parallel capture, stills mode, mp4 and contact sheet.

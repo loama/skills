@@ -1,6 +1,5 @@
 // High-poly PBR explainer engine: studio environment, soft shadows, scan-line reveal, exploded assembly, pill callouts.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -41,20 +40,20 @@ export function knob(R = 0.33, L = 0.34, ridges = 44, seg = 132, dir = 1) {
   for (let i = 0; i < p.count; i++) {
     const y = p.getY(i), x = p.getX(i), z = p.getZ(i);
     if (Math.abs(y - y1) < 1e-5 || Math.abs(y - y0) < 1e-5) {
-      const th = Math.atan2(z, x), k = 0.5 + 0.5 * Math.cos(ridges * th), f = 1 - 0.07 * Math.pow(1 - k, 1.4);
+      const th = Math.atan2(z, x), k = 0.5 + 0.5 * Math.cos(ridges * th), f = 1 - 0.05 * Math.pow(1 - k, 1.4);
       p.setX(i, x * f); p.setZ(i, z * f);
     }
   }
   g.rotateZ(-dir * Math.PI / 2);
-  return toCreasedNormals(g, 0.75);
+  return toCreasedNormals(g, 1.0);
 }
 export function prep(geo, crease = 0.6) { const g = toCreasedNormals(geo.index ? geo : geo.clone(), crease); return g; }
 
 // ---------- materials ----------
 function brushedTexture(seed = 5) {
-  const c = document.createElement('canvas'); c.width = 8; c.height = 512; const x = c.getContext('2d'); const R = rng(seed);
-  for (let y = 0; y < 512; y++) { const v = 205 + Math.floor(R() * 50); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, y, 8, 1); }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 0.55); t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; return t;
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const x = c.getContext('2d'); const R = rng(seed);
+  for (let y = 0; y < 256; y++) for (let xx = 0; xx < 256; xx++) { const v = 200 + Math.floor(R() * 55); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(xx, y, 1, 1); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; return t;
 }
 const BAND = 0.05;
 function scanify(mat, uni, depth = false) {
@@ -70,17 +69,33 @@ function scanify(mat, uni, depth = false) {
 function makeMaterials(uni, brushed) {
   const P = (o) => scanify(new THREE.MeshPhysicalMaterial(o), uni);
   return {
-    titanium: (color, o = {}) => P({ color, metalness: 0.88, roughness: o.rough ?? 0.4, roughnessMap: o.brush ? brushed : null, anisotropy: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.4 }),
+    titanium: (color, o = {}) => P({ color, metalness: 1, roughness: o.rough ?? 0.36, roughnessMap: brushed, anisotropy: 0.85, anisotropyRotation: 0 }),
     anodized: (color) => P({ color, metalness: 0.55, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.12 }),
     matte: (color, rough = 0.6, o = {}) => P({ color, metalness: 0, roughness: rough, ...o }),
     metal: (color, rough = 0.3) => P({ color, metalness: 1, roughness: rough }),
     pcb: (color) => P({ color, metalness: 0, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.3 }),
-    glass: () => P({ color: '#ffffff', metalness: 0, roughness: 0.04, transmission: 1, thickness: 0.06, ior: 1.4, specularIntensity: 0.45, envMapIntensity: 0.7, clearcoat: 0.15, clearcoatRoughness: 0.05 }),
+    glass: () => P({ color: '#ffffff', metalness: 0, roughness: 0.04, transmission: 1, thickness: 0.06, specularIntensity: 0.9, envMapIntensity: 1.0, clearcoat: 0, ior: 1.45 }),
     basic: (color) => scanify(new THREE.MeshBasicMaterial({ color, toneMapped: false }), uni),
-    glow: (map) => scanify(new THREE.MeshBasicMaterial({ color: '#FFD890', map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0.55 }), uni),
+    glow: (map) => scanify(new THREE.MeshBasicMaterial({ color: '#FFD890', map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0.5 }), uni),
   };
 }
 
+function studioEnv() {
+  const s = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(34, 18, 34), new THREE.MeshBasicMaterial({ color: '#57524c', side: THREE.BackSide })); room.position.set(0, 5, 0); s.add(room);
+  const panel = (w, h, pos, k, color = '#fff4e2') => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
+  };
+  panel(9, 5, [-6, 8, 6], 5);          // key softbox
+  panel(1.1, 12, [-10, 2, 1], 9);      // left tall strip
+  panel(0.9, 12, [10, 2, 4], 7);       // right tall strip
+  panel(14, 1.3, [0, 11, 0], 6);       // overhead strip
+  panel(11, 1.0, [0, 3, -10], 5);      // rim strip
+  panel(14, 5, [0, -1, 11], 1.9, '#efe6d8'); panel(8, 8, [10, 1, -4], 1.4, '#e8dfd0'); // front fill
+  panel(30, 30, [0, -6, 0], 0.7, '#8a8176'); // floor bounce
+  return s;
+}
 function blobTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -97,19 +112,19 @@ export function glowTexture() {
 // ---------- the explainer ----------
 export function createExplainer(host, S, font) {
   const W = 1920, H = 1080;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(S.bg);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(2); renderer.setSize(W, H); renderer.transmissionResolutionScale = 0.5; renderer.setClearColor(S.bg);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = S.exposure ?? 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; scene.environmentIntensity = S.envIntensity ?? 0.9;
+  scene.environment = pm.fromScene(studioEnv(), 0.02).texture; scene.environmentIntensity = S.envIntensity ?? 0.9;
   const cam = new THREE.PerspectiveCamera(S.camera.fov, W / H, 1, 100);
   scene.add(new THREE.HemisphereLight('#fff6ea', '#b9ad9e', 0.35));
-  const sun = new THREE.DirectionalLight('#fff1de', 2.6); sun.position.set(-6, 10, 9); sun.target.position.set(0, -1, 0);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.015;
+  const sun = new THREE.DirectionalLight('#fff1de', 2.0); sun.position.set(-3, 12, 5); sun.target.position.set(0, -1, 0);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 12; sun.shadow.blurSamples = 16; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.015;
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); scene.add(sun, sun.target);
 
   const rig = new THREE.Group(); rig.rotation.order = 'YXZ'; scene.add(rig);
@@ -151,6 +166,27 @@ export function createExplainer(host, S, font) {
     parts.push({ spec, uni, group, api, blob, box: new THREE.Box3() });
   }
 
+  // film grain (seeded noise tile, offset per 24 fps step) + vignette as one screen-space pass
+  const nd = new Uint8Array(256 * 256 * 4), GR = rng(77);
+  for (let i = 0; i < nd.length; i += 4) nd[i] = nd[i + 1] = nd[i + 2] = Math.floor(GR() * 256), nd[i + 3] = 255;
+  const noiseTex = new THREE.DataTexture(nd, 256, 256, THREE.RGBAFormat); noiseTex.wrapS = noiseTex.wrapT = THREE.RepeatWrapping; noiseTex.magFilter = noiseTex.minFilter = THREE.NearestFilter; noiseTex.needsUpdate = true;
+  const fx = new THREE.ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false,
+    uniforms: { uOff: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(W * renderer.getPixelRatio(), H * renderer.getPixelRatio()) }, uCell: { value: renderer.getPixelRatio() }, uGrain: { value: S.grain || 0 }, uVig: { value: S.vignette || 0 }, uNoise: { value: noiseTex } },
+    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `precision mediump float; uniform float uCell, uGrain, uVig; uniform vec2 uRes, uOff; uniform sampler2D uNoise;
+      void main(){
+        float n = texture2D(uNoise, gl_FragCoord.xy / (256.0 * uCell) + uOff).r - 0.5;
+        vec2 uv = gl_FragCoord.xy / uRes;
+        float r = length((uv - vec2(0.5, 0.48)) * vec2(1.0, 0.9));
+        float aV = smoothstep(0.45, 0.85, r) * uVig;
+        float aG = abs(n) * 2.0 * uGrain;
+        float a = aG + aV * (1.0 - aG);
+        vec3 col = (vec3(n > 0.0 ? 1.0 : 0.0) * aG + vec3(0.275, 0.22, 0.157) * aV * (1.0 - aG)) / max(a, 1e-5);
+        gl_FragColor = vec4(col, a);
+      }`,
+  });
+  const fxMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fx); fxMesh.frustumCulled = false; fxMesh.renderOrder = 9999; if (S.grain || S.vignette) scene.add(fxMesh); // full-screen alpha blend costs about 0.07 s per frame, so it is opt-in
   // callout overlay
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -202,11 +238,12 @@ export function createExplainer(host, S, font) {
       if (p.blob) {
         p.group.getWorldPosition(v);
         const w = p.blob.userData.wrap; w.position.set(v.x + S.shadowShift[0], 0, v.z + S.shadowShift[1]); w.rotation.y = rig.rotation.y;
-        const [sw, sd] = p.spec.shadow; p.blob.scale.set(sw * 1.5, sd * 1.9, 1);
+        const [sw, sd] = p.spec.shadow; p.blob.scale.set(sw * 1.3, sd * 1.6, 1);
         p.blob.material.opacity = S.shadowOpacity * ease.outCubic(p.ap);
       }
     }
     renderer.render(scene, cam);
+    { const R2 = rng(Math.floor(t * 24 + 1e-6) * 7919 + 13); fx.uniforms.uOff.value.set(Math.floor(R2() * 256) / 256, Math.floor(R2() * 256) / 256); }
 
     callouts.forEach((o, i) => {
       const c = o.c, st = T.calloutStart + i * T.calloutStagger;

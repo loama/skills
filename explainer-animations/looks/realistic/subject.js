@@ -3,19 +3,19 @@
 import * as THREE from 'three';
 import { clamp01 } from './engine.js';
 
-const FRAME = '#D6C8AC', SHELL = '#C4B79F', ORANGE = '#F26B1F', INK = '#7A7570';
+const FRAME = '#E8DCC6', SHELL = '#DACDB4', ORANGE = '#F26B1F', INK = '#7A7570';
 const COLS = 40, ROWS = 17, PITCH = 0.096;
 const EYE = { open: ['..XX..', '.X..X.', 'X....X'], half: ['', '..XX..', '.X..X.'], closed: ['', '.XXXX.', ''] };
 const ap = (i) => [0.05 + i * 0.16, 1.0];
 const as = (i) => [2.2 + i * 0.2, 1.8];
 
 export default {
-  duration: 8000, bg: '#DEDAD5', ink: INK, tagSize: 29, exposure: 0.95, envIntensity: 0.8,
+  duration: 8000, bg: '#DEDAD5', ink: INK, tagSize: 29, exposure: 0.95, envIntensity: 1.0, grain: 0, vignette: 0,
   timing: { appearEnd: 2.2, assembleStart: 2.2, assembleEnd: 4.8, calloutStart: 4.9, calloutStagger: 0.38 },
   camera: { fov: 16, dist: 30, elev: 0.3, zoom: [1.28, 2.0], target: [0.0, -0.05] },
   rig: { pitch: 0.1, yaw: 0.7, orbit: 0.07, center: 0.2, shift: 0.55 },
   axis: { from: -3.3, to: 3.9 },
-  ground: -1.55, shadowShift: [0.3, 0.1], shadowOpacity: 0.07, groundShadow: 0.2,
+  ground: -1.3, shadowShift: [0.12, 0.05], shadowOpacity: 0.11, groundShadow: 0.2,
   parts: [
     { id: 'shell', z: -0.36, extra: -2.1, appear: ap(0), assemble: as(0), shadow: [4.6, 1.0], seed: 3,
       build(h) {
@@ -80,13 +80,14 @@ export default {
       } },
     { id: 'led', z: 0.04, extra: 1.25, appear: ap(5), assemble: as(5), shadow: [4.0, 0.9], seed: 17,
       build(h) {
-        h.add(h.slab(4.0, 1.7, 0.1, 0.12, { seg: 10, bevel: 0.012, bseg: 2 }), h.M.matte('#0A0908', 0.35, { clearcoat: 0.5 }), [0, 0, 0]);
+        h.add(h.slab(4.0, 1.7, 0.1, 0.12, { seg: 10, bevel: 0.012, bseg: 2 }), h.M.matte('#030303', 0.5, { envMapIntensity: 0.2 }), [0, 0, 0]);
         const n = COLS * ROWS, px = (c, r) => [(c - (COLS - 1) / 2) * PITCH, ((ROWS - 1) / 2 - r) * PITCH];
         const list = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const [x, y] = px(c, r); list.push([x, y, 0.065]); }
-        h.inst(h.box(0.082, 0.082, 0.03, 0.014), h.M.matte('#34312D', 0.35, { clearcoat: 0.4 }), list);
+        h.inst(h.box(0.082, 0.082, 0.03, 0.014), h.M.matte('#171513', 0.9, { envMapIntensity: 0.25 }), list);
         const lit = h.inst(h.box(0.086, 0.086, 0.045, 0.018), h.M.basic('#FFE8B0'), Array.from({ length: 16 }, () => [0, 0, 0]));
         const glowMat = h.M.glow(h.glowTexture());
-        const glow = h.inst(new THREE.PlaneGeometry(0.34, 0.34), glowMat, Array.from({ length: 16 }, () => [0, 0, 0]));
+        const glow = h.inst(new THREE.PlaneGeometry(0.5, 0.5), glowMat, Array.from({ length: 16 }, () => [0, 0, 0]));
+        for (const lx of []) { const pl = new THREE.PointLight('#FFD58A', 0.3, 1.4, 2); pl.position.set(lx, 0.0, 0.55); h.group.add(pl); }
         const M = new THREE.Matrix4(), q = new THREE.Quaternion(), P = new THREE.Vector3(), S1 = new THREE.Vector3(1, 1, 1);
         let last = '';
         return { update(t) {

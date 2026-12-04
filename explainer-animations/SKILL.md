@@ -10,7 +10,7 @@ Three looks, one contract. Every scene is a web page whose frame at time `t` is 
 | Look | Folder | What it is | Capture cost (8 s, 1080p, 60 fps, 6 workers) |
 |---|---|---|---|
 | **Line drawing** | `looks/line/` | Real 3D parts from primitives, drawn as feature edges and silhouettes with hidden lines removed, on warm paper. The animejs.com hero is built the same way (three.js plus an outline pass). | ~21 s |
-| **Realistic** | `looks/realistic/` | The same kind of parts list rendered high-poly with PBR materials, environment light, soft shadows and a scan-line reveal. | ~45 s |
+| **Realistic** | `looks/realistic/` | The same kind of parts list rendered high-poly with PBR materials, a procedural studio environment, soft shadows and a scan-line reveal. | ~52 s |
 | **Low poly** | `looks/lowpoly/` | Faceted flat shading with a triangle flip-in. | ~22 s |
 | **Stop motion** | `looks/stopmotion/` | Canvas 2D paper cutouts at 12 poses per second, with seeded line boil, grain and handmade landings. | ~64 s at 24 fps (identical to 60 fps, since poses hold 2 frames at 24) |
 

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#dedad5;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { POSE_MS, poseAt, makeGrain, drawBackground, drawFinish, drawPart, partState, guide, callout, sid, hash, clamp } from "./engine.js";
+import { parts, G, callouts, guideCorners } from "./subject.js";
+
+const W = 1920, H = 1080, cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const font = new FontFace("GeistSemi", "url(./Geist-SemiBold.woff2)", { weight: "600" });
+await font.load(); document.fonts.add(font);
+const FONT = "GeistSemi, sans-serif";
+const grain = makeGrain();
+
+function draw(ms) {
+  const pose = poseAt(ms), t = pose * POSE_MS;
+  drawBackground(ctx, W, H, grain, pose);
+  // construction guides first, under the parts: live corners of shell to live corners of screws
+  const shell = parts[0], screws = parts[parts.length - 1];
+  const ss = partState(shell, ms), sc = partState(screws, ms);
+  if (ss && sc) guideCorners.forEach(([cx, cy], i) => {
+    const a = [G.cx + (ss.x + cx) * G.k, G.cy + (ss.y + cy) * G.k], b = [G.cx + (sc.x + cx * 0.96) * G.k, G.cy + (sc.y + cy * 0.9) * G.k];
+    const dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    guide(ctx, a, b, pose, 500 + i, clamp((dist - 80) / 260) * clamp((t - (screws.arrive[0] + 300)) / 300) * 0.8);
+  });
+  for (const p of parts) {
+    drawPart(ctx, p, ms, null, G);
+  }
+  for (const c of callouts) callout(ctx, c, ms, FONT);
+  // figure caption, cut-out letters
+  ctx.save(); ctx.font = `600 22px ${FONT}`; ctx.fillStyle = "#7A7570"; const cap = "FIG. 1   DUO, EXPLODED"; let x = 88;
+  const shown = Math.min(cap.length, Math.max(0, Math.floor((t - 400) / POSE_MS)));
+  for (let i = 0; i < shown; i++) { const cw = ctx.measureText(cap[i]).width; ctx.save(); ctx.translate(x + cw / 2 + (hash(pose, 61, i) - .5) * 1.4, 1010 + (hash(pose, 62, i) - .5) * 1.6); ctx.rotate((hash(pose, 63, i) - .5) * 0.05); ctx.fillText(cap[i], -cw / 2, 0); ctx.restore(); x += cw + 1.5; }
+  ctx.restore();
+  drawFinish(ctx, W, H, grain, pose);
+}
+
+window.scene = { duration: 8000, ready: true, seek(ms) { draw(ms); } };
+draw(0);
+if (!new URLSearchParams(location.search).has("capture")) {
+  const t0 = performance.now();
+  const loop = () => { draw((performance.now() - t0) % 8000); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script></body></html>

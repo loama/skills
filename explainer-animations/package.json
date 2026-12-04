@@ -1,0 +1,6 @@
+{
+  "name": "explainer-animations",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright": "1.65.1", "three": "^0.180.0" }
+}

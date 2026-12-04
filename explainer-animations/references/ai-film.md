@@ -33,6 +33,10 @@ Build gate 4 as a three.js previz, not a cut of separately generated stills: one
 - **Do not chain generations.** Using a generated clip as the reference for the next one compounds quality loss. Always go back to the keyframe or previz.
 - **A fixed hard-surface product can stay in 3D.** If it must be identical in every frame, render it with this skill's realistic look and restyle only the world around it.
 - **Benchmark one shot on two models** before committing a whole film to one of them; cost and time differ by 10x between models on the same scene.
+- **Time the picture from the voices.** Generate the takes, measure where speech starts and ends with speech to text, then place every line and story beat (cuts, UI changes, a click) relative to those spans in one timing file the scene reads. A new take then moves the whole film with it.
+- **Energy comes from the take, not the edit.** eleven_v3 with stability 0 and audio tags ([excited], [cheerfully], [warmly]) gives lively reads; check every take word for word with speech to text before using it.
+- **A music bed under dialogue.** An instrumental from a music API, faded in, ducked about 7 dB under each line and faded out under the end card.
+- **Render a screen pass and a matte.** The same previz rendered with only the screens and the product's face (in color, and as a white matte, everything else black so people still occlude) lets you composite the exact UI over the AI pass without tracking.
 
 ## Direction notes from reviews (they apply to any product film)
 
@@ -45,6 +49,10 @@ Build gate 4 as a three.js previz, not a cut of separately generated stills: one
 - End on what the viewer can do now (availability, where to get it).
 - A small scene beats a direct ad: a real moment (a client walks in, books a class) where the product quietly does the work, and the only product line is the end card.
 - Never show a warning icon on the product's face for a success state.
+- If the product does the work, the person never touches the computer. Show it working by itself, and keep their gestures low and to the side so they never read as using it. One deliberate human touch (confirm) is fine and reads as the person staying in charge.
+- When the client starts asking, move the camera to the product starting to listen: the viewer should see it react before it acts.
+- Hide the product from the customer with the set, not the framing: a raised counter (a front panel and ledge, like a hotel reception) keeps the laptop and the device on a lower work surface only staff see.
+- A flat, colorless room reads as a render. Give every wall a color and a texture and add lived-in props (plants, prints, a rug, warm bulbs) before judging the look.
 - Check every cut on a strip of frames a few frames apart before a full render.
 
 ## Pitfalls seen

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Duo, exploded (lane B: three.js hidden lines)</title>
+<style>
+  html, body { margin: 0; background: #DEDAD5; overflow: hidden; }
+  #stage { position: relative; width: 1920px; height: 1080px; }
+  #c { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #o { position: absolute; inset: 0; }
+  #o text { font-family: "SF Pro Text", -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #6E6964; }
+  #o .label { font-size: 25px; font-weight: 500; letter-spacing: 0.005em; }
+  #o .num { font-size: 15px; font-weight: 500; letter-spacing: 0.06em; fill: #9A958F; font-family: "SF Mono", Menlo, monospace; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="3840" height="2160"></canvas><svg id="o" width="1920" height="1080" viewBox="0 0 1920 1080"></svg></div>
+<script type="module">
+import { mount } from "./engine.js";
+import subject from "./subject.js";
+mount(subject);
+</script>
+</body>
+</html>

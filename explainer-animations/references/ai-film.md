@@ -12,14 +12,18 @@ An idea that does not work as a rough previz will not be saved by a polished ren
 |---|---|---|
 | 1. Script | Words and beats, with one deliberate pattern break (tension, then release) | free |
 | 2. Voices | 2 or 3 takes per character, then the full read. Voice comes before any picture | a few TTS credits |
-| 3. Look | Anchor stills (product in place, each person, the set), then one keyframe per shot, each generated with the anchors as references | about $0.03 per image |
+| 3. Look | Anchor stills (product in place, each person, the set). Then block the set once in 3D (three.js) with every camera inside it, and restyle frames from that render | about $0.03 per image |
 | 4. Animatic | Keyframes cut to the locked voice track at final timing, with sound effects, exact screen content and the product's face composited. This is the film minus motion | free |
 | 5. Risk test | Only the 2 shots most likely to fail, on the cheapest video model, short and low resolution | about 50 credits |
 | 6. Final | Every shot once, each exactly the length the animatic gave it | the real spend |
 
-A three.js or Blender previz can replace the stills in gate 4 when camera moves matter: it then becomes the motion reference for the final pass.
+Build gate 4 as a three.js previz, not a cut of separately generated stills: one set, the product in one place, simple mannequins for the people, and the real voice track. It is free to change, so iterate on voices, tone and pace there with the reviewer. The same clip becomes the input of the final video-to-video pass.
 
 ## Techniques that hold up
+
+- **One set, many cameras.** Keyframes generated one by one drift: across one film the product changed position and the desk changed shape between shots. Modelling the set once and placing every camera in it removes that class of error, and a restyle that starts from the render keeps it.
+- **Video-to-video for the final pass.** Image-to-video invents its own motion and camera and brings drift back. Feed the previz clip as the input and a restyled frame as the look.
+- **Screens are free in 3D.** Draw the UI and the product's face into canvas textures in the scene; they stay exact and line up in every frame without tracking.
 
 - **Two inputs per shot.** Give the video model the previz or animatic clip as the motion and camera reference, plus one keyframe as the look. Basic shapes are enough for the motion pass.
 - **Say what must not change.** End the prompt with "no morphing, no transformation" and name the object that stays identical. Give start and end frames when the model allows it.
@@ -39,6 +43,8 @@ A three.js or Blender previz can replace the stills in gate 4 when camera moves 
 - An offer or confirmation is not outlined in orange or red: that reads as a warning.
 - The device must read as the platform it runs on in every crop. Screens have all four corners rounded.
 - End on what the viewer can do now (availability, where to get it).
+- A small scene beats a direct ad: a real moment (a client walks in, books a class) where the product quietly does the work, and the only product line is the end card.
+- Never show a warning icon on the product's face for a success state.
 - Check every cut on a strip of frames a few frames apart before a full render.
 
 ## Pitfalls seen

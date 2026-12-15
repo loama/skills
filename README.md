@@ -16,6 +16,7 @@ Skills by other authors, copied unchanged from their releases into `external/` w
 | [thomas-blender-blockout](external/thomas-blender-blockout/) | Thomas Lundström's Claude and Blender setup (Higgsfield blog post), MIT | Blocks a shot or sequence in the open Blender through the Blender Lab MCP: striped pills for people, real lenses, designed camera moves and vehicles, then renders a reference video and a prompt skeleton for a video model. |
 | [shotlist-director-thomas](external/shotlist-director-thomas/) | Thomas Lundström's Claude and Blender setup (Higgsfield blog post), MIT | Turns a script, treatment or blockout video into a director's shotlist of Seedance prompts, as one editable HTML document. |
 | [image-prompt-helper](external/image-prompt-helper/) | Thomas Lundström's Claude and Blender setup (Higgsfield blog post), MIT | Turns an image or a short idea into a production-ready image prompt. |
+| [claude-blender-setup-guide](external/claude-blender-setup-guide/) | Thomas Lundström's Claude and Blender setup (Higgsfield blog post), MIT | His setup guide (PDF, unchanged) plus `WORKFLOW.md`, our edit of its workflow page that adds a GPT-6.3 Astra review of the blockout render and of every Seedance draft. |
 
 ## Install
 

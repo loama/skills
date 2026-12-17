@@ -5,6 +5,7 @@ Agent skills for Claude Code, Codex and other agents that read `SKILL.md` folder
 | Skill | What it does |
 |---|---|
 | [explainer-animations](explainer-animations/) | Procedural, frame-exact explainer animations in four looks: a 3D technical line drawing (the animejs.com exploded-view style), a realistic product render, low poly and paper-cutout stop motion. Captured to MP4 identically on any machine. |
+| [muse-video-real](muse-video-real/) | Direct and check realistic Meta Muse Video 2 clips with timed action, natural speech and camera direction. |
 
 ## External
 
@@ -20,10 +21,16 @@ Skills by other authors, copied unchanged from their releases into `external/` w
 
 ## Install
 
-Clone the repo, link a skill into your agent's skills folder, then run `bun install` inside the skill folder:
+Clone the repo, link a skill into your agent's skills folder and install any dependencies the skill requires. Writing Muse prompts needs no packages. The optional media checks use `ffmpeg` and `ffprobe`.
 
 ```bash
 git clone https://github.com/loama/skills ~/github/skills
+mkdir -p ~/.claude/skills ~/.codex/skills ~/.agents/skills
+ln -s ~/github/skills/muse-video-real ~/.claude/skills/muse-video-real
+ln -s ~/github/skills/muse-video-real ~/.codex/skills/muse-video-real
+ln -s ~/github/skills/muse-video-real ~/.agents/skills/muse-video-real
+
 ln -s ~/github/skills/explainer-animations ~/.claude/skills/explainer-animations
 ln -s ~/github/skills/explainer-animations ~/.codex/skills/explainer-animations
+(cd ~/github/skills/explainer-animations && bun install)
 ```

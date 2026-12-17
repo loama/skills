@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muse Video Realism"
+  short_description: "Direct lifelike Muse Video 2 scenes with native dialogue"
+  default_prompt: "Use $muse-video-real to turn my scene into a timed, natural Muse Video 2 prompt with dialogue and camera direction."

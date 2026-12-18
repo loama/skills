@@ -1,0 +1,6 @@
+interface:
+  display_name: "Site Studio"
+  short_description: "Choose a visual direction and build a tested website"
+  default_prompt: "Use $site-studio to build a website for my business. Show me visual options while you research it, then test the full customer journey."
+policy:
+  allow_implicit_invocation: true

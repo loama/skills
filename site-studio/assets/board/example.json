@@ -1,0 +1,40 @@
+{
+  "project": "Can Perera",
+  "scope": "The home page and the room guide. Keep the existing booking flow.",
+  "question": "What should guests see first?",
+  "help": "Compare the house stationery with a view across the orchard.",
+  "options": [
+    {
+      "id": "stationery",
+      "title": "A letter from the house",
+      "description": "Give the name and room guide their own space.",
+      "desktop": "house.jpg",
+      "phone": "housePhone.jpg",
+      "followup": {
+        "question": "How should the room guide open on phones?",
+        "help": "Keep the stationery on the home page. Choose how much space to give the view inside the guide.",
+        "options": [
+          {
+            "id": "stripe",
+            "title": "Keep the margin",
+            "description": "Repeat the stripe and leave room for details.",
+            "desktop": "housePhone.jpg"
+          },
+          {
+            "id": "orchard",
+            "title": "Fill the screen",
+            "description": "Open each room with its view.",
+            "desktop": "poolPhone.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pool",
+      "title": "An afternoon at the pool",
+      "description": "Let the view fill the screen across the site.",
+      "desktop": "pool.jpg",
+      "phone": "poolPhone.jpg"
+    }
+  ]
+}

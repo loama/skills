@@ -1,0 +1,8 @@
+{
+  "name": "audience-panel-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}

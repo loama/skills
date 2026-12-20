@@ -4,9 +4,13 @@ Agent skills for Claude Code, Codex and other agents that read `SKILL.md` folder
 
 | Skill | What it does |
 |---|---|
+| [audience-panel](audience-panel/) | Runs a website past a panel of the people it is for (data engineer, data scientist, procurement, CEO, CTO, an outsider), each a separate subagent. Gates on: everyone can say what the company does, scores of 8+ on clarity, excitement, beauty and trust, and zero verified flaws. |
 | [explainer-animations](explainer-animations/) | Procedural, frame-exact explainer animations in four looks: a 3D technical line drawing (the animejs.com exploded-view style), a realistic product render, low poly and paper-cutout stop motion. Captured to MP4 identically on any machine. |
-| [muse-video-real](muse-video-real/) | Direct and check realistic Meta Muse Video 2 clips with timed action, natural speech and camera direction. |
 | [imprint-labels](imprint-labels/) | Keeps labels and small print sharp and identical on products in AI video: generate the product blank, track its face, print the same artwork in every frame with a GLSL shader. Method and shader by [gokayfem](https://github.com/gokayfem/imprint-glsl), cloned at setup. |
+| [muse-video-real](muse-video-real/) | Direct and check realistic Meta Muse Video 2 clips with timed action, natural speech and camera direction. |
+| [site-studio](site-studio/) | Builds and tests websites from a short brief. Customers can compare visual directions, choose what matters and revise their decision while research continues. |
+| [spatial-interaction-design](spatial-interaction-design/) | Designs and reviews spatial controls, motion, feedback and recovery with examples from 21 Enrico Tartarotti videos. |
+| [video-generation](video-generation/) | Plans and generates shots around the edit. Includes 22 editing examples and a Bun tool for trimming clips, placing graphics and mixing sound. |
 
 ## External
 
@@ -22,7 +26,7 @@ Skills by other authors, copied unchanged from their releases into `external/` w
 
 ## Install
 
-Clone the repo, link a skill into your agent's skills folder and install any dependencies the skill requires. Writing Muse prompts needs no packages. The optional media checks use `ffmpeg` and `ffprobe`.
+Clone the repo and link the skill into your agent's skills folder. Run `bun install` inside a skill folder only if it contains a `package.json` file.
 
 ```bash
 git clone https://github.com/loama/skills ~/github/skills
@@ -39,4 +43,22 @@ ln -s ~/github/skills/imprint-labels ~/.claude/skills/imprint-labels
 ln -s ~/github/skills/imprint-labels ~/.codex/skills/imprint-labels
 ln -s ~/github/skills/imprint-labels ~/.agents/skills/imprint-labels
 sh ~/github/skills/imprint-labels/scripts/setup.sh   # clones gokayfem/imprint-glsl, needs ffmpeg and Python 3.12
+
+ln -s ~/github/skills/audience-panel ~/.claude/skills/audience-panel
+ln -s ~/github/skills/audience-panel ~/.codex/skills/audience-panel
+ln -s ~/github/skills/audience-panel ~/.agents/skills/audience-panel
+(cd ~/github/skills/audience-panel && bun install)
+
+ln -s ~/github/skills/site-studio ~/.claude/skills/site-studio
+ln -s ~/github/skills/site-studio ~/.codex/skills/site-studio
+ln -s ~/github/skills/site-studio ~/.agents/skills/site-studio
+(cd ~/github/skills/site-studio && bun install)
+
+ln -s ~/github/skills/spatial-interaction-design ~/.claude/skills/spatial-interaction-design
+ln -s ~/github/skills/spatial-interaction-design ~/.codex/skills/spatial-interaction-design
+ln -s ~/github/skills/spatial-interaction-design ~/.agents/skills/spatial-interaction-design
+
+ln -s ~/github/skills/video-generation ~/.claude/skills/video-generation
+ln -s ~/github/skills/video-generation ~/.codex/skills/video-generation
+ln -s ~/github/skills/video-generation ~/.agents/skills/video-generation
 ```

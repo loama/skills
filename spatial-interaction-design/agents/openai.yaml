@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spatial interaction design"
+  short_description: "Design and review spatial controls, motion and feedback"
+  default_prompt: "Use $spatial-interaction-design to trace a spoken placement through its visible result, then test interruption and recovery."

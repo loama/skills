@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video generation"
+  short_description: "Generate shots that cut together and mix their sound"
+  default_prompt: "Use $video-generation to plan and produce a short film from my brief and references."

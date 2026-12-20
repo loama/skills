@@ -9,6 +9,8 @@ Agent skills for Claude Code, Codex and other agents that read `SKILL.md` folder
 | [muse-video-real](muse-video-real/) | Direct and check realistic Meta Muse Video 2 clips with timed action, natural speech and camera direction. |
 | [imprint-labels](imprint-labels/) | Keeps labels and small print sharp and identical on products in AI video: generate the product blank, track its face, print the same artwork in every frame with a GLSL shader. Method and shader by [gokayfem](https://github.com/gokayfem/imprint-glsl), cloned at setup. |
 | [site-studio](site-studio/) | Builds and tests websites from a short brief. Customers can compare visual directions, choose what matters and revise their decision while research continues. |
+| [spatial-interaction-design](spatial-interaction-design/) | Designs and reviews spatial controls, motion, feedback and recovery with examples from 21 Enrico Tartarotti videos. |
+| [video-generation](video-generation/) | Plans and generates shots around the edit. Includes 22 editing examples and a Bun tool for trimming clips, placing graphics and mixing sound. |
 
 ## External
 

@@ -39,3 +39,14 @@ Opening balance 2,718 credits (Eduardo's account, driven in Chrome on the Mac St
 | 2026-12-20 09:51 | 0 (free) | Muse Video 2, image to video from that still, 5 s, 4:3, 720p | `video.mp4`, 960x720, 24 fps, 120 frames, smooth orbit, box stays blank |
 
 - 2026-12-20 Generic flat-face tracker (`quadtrack.py`, LK flow plus homography re-anchored to frame 0): on the repo's shot 3 it matches the repo's hand-made track to 0.27 px mean, 0.70 px max; on shot 5 within 1.2 px mean of the repo's track. Labels by eye stay locked.
+- 2026-12-20 Fresh Higgsfield footage (blank tea box, Muse Video 2 orbit): `quadtrack.py --snap lrb`, `foliage_mask.py`, then the repo's `pin.py --scale 2` with a label carrying a brand, three ingredient lines, a barcode and `LOT 12-20 / 0417`. By eye the small text reads the same in all 120 frames and stays on the face through the orbit ([frames](proof/hf-compare.jpg), [small text crops](proof/hf-crops.jpg), [occlusion](proof/hf-occlusion.jpg)). Re-run from a clean command line: same result, track within 0.7 px mean of the first run.
+
+## Verdict: works
+
+Checked by an independent verifier (a separate agent that did not build any of it), 2026-12-20:
+
+- The source clip is blank in every sampled frame; the labeled clip is the same footage (46.5 dB or better outside the label).
+- Face rectified back to the artwork, small-text region, correlation against the artwork blurred to each frame's size: min 0.825, median 0.844; the blank source scores about 0; shifting the track 3 px drops it to 0.32. Each frame against frame 0: min 0.941.
+- The track sits on the box's own edges: left edge 0.30 px median (1.64 worst), right edge 0.57 px median (3.94 worst, frames 100 to 110 where the faces have little contrast).
+- Spend: 1 credit of the 100 allowed.
+- Limits it named: a flat rigid face and slow motion are the easy case; curved or deforming products, edge-on faces, fast motion and hands across the label need more work; the sprig barely overlapped the face, so occlusion is lightly tested; small text stays sharp partly because the output is rendered at 2x.

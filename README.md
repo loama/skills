@@ -6,6 +6,7 @@ Agent skills for Claude Code, Codex and other agents that read `SKILL.md` folder
 |---|---|
 | [explainer-animations](explainer-animations/) | Procedural, frame-exact explainer animations in four looks: a 3D technical line drawing (the animejs.com exploded-view style), a realistic product render, low poly and paper-cutout stop motion. Captured to MP4 identically on any machine. |
 | [muse-video-real](muse-video-real/) | Direct and check realistic Meta Muse Video 2 clips with timed action, natural speech and camera direction. |
+| [imprint-labels](imprint-labels/) | Keeps labels and small print sharp and identical on products in AI video: generate the product blank, track its face, print the same artwork in every frame with a GLSL shader. Method and shader by [gokayfem](https://github.com/gokayfem/imprint-glsl), cloned at setup. |
 
 ## External
 
@@ -33,4 +34,9 @@ ln -s ~/github/skills/muse-video-real ~/.agents/skills/muse-video-real
 ln -s ~/github/skills/explainer-animations ~/.claude/skills/explainer-animations
 ln -s ~/github/skills/explainer-animations ~/.codex/skills/explainer-animations
 (cd ~/github/skills/explainer-animations && bun install)
+
+ln -s ~/github/skills/imprint-labels ~/.claude/skills/imprint-labels
+ln -s ~/github/skills/imprint-labels ~/.codex/skills/imprint-labels
+ln -s ~/github/skills/imprint-labels ~/.agents/skills/imprint-labels
+sh ~/github/skills/imprint-labels/scripts/setup.sh   # clones gokayfem/imprint-glsl, needs ffmpeg and Python 3.12
 ```

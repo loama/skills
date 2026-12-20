@@ -50,3 +50,9 @@ Checked by an independent verifier (a separate agent that did not build any of i
 - The track sits on the box's own edges: left edge 0.30 px median (1.64 worst), right edge 0.57 px median (3.94 worst, frames 100 to 110 where the faces have little contrast).
 - Spend: 1 credit of the 100 allowed.
 - Limits it named: a flat rigid face and slow motion are the easy case; curved or deforming products, edge-on faces, fast motion and hands across the label need more work; the sprig barely overlapped the face, so occlusion is lightly tested; small text stays sharp partly because the output is rendered at 2x.
+
+## Install status (2026-12-20)
+
+- Mac Studio: linked in `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills` (and `~/.claude-work/skills`); Claude and Codex list it.
+- M5 Mac Studio: fresh clone, three links; Claude lists it. ffmpeg is not installed there yet.
+- MacBook: its `~/github/skills` has unpushed local work, so the links point at a separate checkout of main, `~/github/skills-published`. Codex lists it; Claude's login there had expired, so the Claude listing was not checked.
